@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Unwyned Website Overview",
+    "output": ".archify/architecture-unwyned-website-overview-20261003-201447/unwyned-website-overview.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:inceptyon-labs/unwyned-website.git",
+      "link_mode": "local-only",
+      "revision": "2d40134d2de40df42af7f313425a61f8fd11d78d"
+    }
+  },
+  "components": [
+    { "id": "visitor", "type": "external", "label": "Visitor", "sublabel": "Browser / phone", "pos": [40, 300], "size": [140, 60] },
+    { "id": "edge", "type": "cloud", "label": "Pages Edge", "sublabel": "headers + redirects", "pos": [270, 300], "size": [140, 60], "tag": "CSP",
+      "sources": [ { "path": "_headers", "line": 12, "end_line": 21, "label": "security headers + CSP" }, { "path": "_redirects", "line": 4, "end_line": 13, "label": "301s and 404" } ] },
+    { "id": "pages", "type": "frontend", "label": "Static Pages", "sublabel": "HTML + CSS, no build", "pos": [510, 300], "size": [140, 60],
+      "sources": [ { "path": "index.html", "line": 63, "end_line": 71, "label": "CSS + fonts link" }, { "path": "docs/DEPLOYMENT.md", "line": 41, "end_line": 70, "label": "no build step" } ] },
+    { "id": "stores", "type": "external", "label": "App Stores", "sublabel": "iOS + Google Play", "pos": [780, 300], "size": [140, 60],
+      "sources": [ { "path": "index.html", "line": 416, "end_line": 422, "label": "store links" } ] },
+    { "id": "github", "type": "external", "label": "GitHub Repo", "sublabel": "main branch", "pos": [270, 140], "size": [140, 60],
+      "sources": [ { "path": "docs/DEPLOYMENT.md", "line": 43, "end_line": 70, "label": "git integration" } ] },
+    { "id": "scripts", "type": "frontend", "label": "Client Scripts", "sublabel": "glitch, nav, scroll, audio", "pos": [510, 140], "size": [140, 60],
+      "sources": [ { "path": "index.html", "line": 569, "end_line": 571, "label": "defer script tags" }, { "path": "js/glitch.js", "line": 3, "end_line": 21, "label": "glitch reveal" }, { "path": "js/nav.js", "line": 5, "end_line": 22, "label": "nav menu" } ] },
+    { "id": "storage", "type": "database", "label": "Browser Storage", "sublabel": "session + local", "pos": [780, 140], "size": [140, 60],
+      "sources": [ { "path": "js/glitch.js", "line": 14, "label": "reads glitchSeen" }, { "path": "js/glitch.js", "line": 84, "label": "writes glitchSeen" }, { "path": "index.html", "line": 592, "end_line": 599, "label": "writes ambient pref" } ] },
+    { "id": "assets", "type": "cloud", "label": "Static Assets", "sublabel": "images + mp3", "pos": [270, 440], "size": [140, 60],
+      "sources": [ { "path": "_headers", "line": 30, "end_line": 32, "label": "immutable cache" }, { "path": "index.html", "line": 490, "end_line": 492, "label": "ambient mp3 source" } ] },
+    { "id": "fonts", "type": "external", "label": "Google Fonts", "sublabel": "Oswald, Roboto, Barlow", "pos": [510, 590], "size": [140, 60],
+      "sources": [ { "path": "index.html", "line": 53, "end_line": 63, "label": "font links" } ] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Cloudflare Pages: unwyned.com", "wraps": ["edge", "pages", "assets"] },
+    { "kind": "security-group", "label": "Browser sandbox", "wraps": ["scripts", "storage"] }
+  ],
+  "connections": [
+    { "id": "visitor-to-edge", "from": "visitor", "to": "edge", "label": "HTTPS GET", "variant": "emphasis" },
+    { "id": "edge-to-pages", "from": "edge", "to": "pages", "label": "HTML + CSS", "variant": "emphasis" },
+    { "id": "pages-to-stores", "from": "pages", "to": "stores", "label": "download links", "variant": "emphasis" },
+    { "id": "github-to-edge", "from": "github", "to": "edge", "label": "push main", "variant": "dashed" },
+    { "id": "pages-to-scripts", "from": "pages", "to": "scripts", "label": "defer", "variant": "dashed" },
+    { "id": "scripts-to-storage", "from": "scripts", "to": "storage", "label": "remember" },
+    { "id": "edge-to-assets", "from": "edge", "to": "assets", "label": "serves", "variant": "dashed" },
+    { "id": "pages-to-fonts", "from": "pages", "to": "fonts", "label": "font CSS", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "amber", "title": "Request path", "items": ["Visitor hits unwyned.com; www and http 301 to https apex", "Edge adds CSP, X-Frame-Options DENY, nosniff", "Unknown paths return 404.html"] },
+    { "dot": "cyan", "title": "Pages", "items": ["index, algorithm, architecture, privacy, terms, delete-account, 404", "Account deletion is a mailto link, no form or backend"] },
+    { "dot": "rose", "title": "Trust", "items": ["CSP connect-src 'self': pages make no API calls", "Only Google Fonts is a third-party load", "Browser storage holds UI flags only"] },
+    { "dot": "violet", "title": "Deploy", "items": ["Cloudflare Pages git integration, production branch main", "Build command empty, output directory root"] }
+  ]
+}
