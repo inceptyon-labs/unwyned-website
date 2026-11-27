@@ -178,7 +178,7 @@ Proprietary - All rights reserved by Inceptyon Labs LLC
 
 - **Support**: support@unwyned.com
 - **Legal**: legal@unwyned.com
-- **General**: hello@inceptyon.com
+- **General**: hello@inceptyon.io
 
 ---
 

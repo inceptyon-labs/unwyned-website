@@ -1,0 +1,41 @@
+# Unwyned
+
+> A free wine recommendation app for iOS and Android by Inceptyon Labs LLC (Tampa, FL). Point your phone at a restaurant, bar, or shop wine list and Unwyned ranks every wine on it for your personal taste profile. No sommelier, no 100-point scores. Must be 21+ to use.
+
+## App facts
+
+- **Name:** Unwyned
+- **Publisher:** Inceptyon Labs LLC (Tampa, FL)
+- **Price:** Free
+- **Platforms:** iOS, Android
+- **App Store:** https://apps.apple.com/app/unwyned/id6755911748
+- **Google Play:** https://play.google.com/store/apps/details?id=com.unwyned.unwyned
+- **Age requirement:** 21+
+
+## How it works
+
+1. **Taste quiz.** A short quiz of proxy questions (coffee, desserts, textures, scents) builds a taste profile across 8 dimensions: body, sweetness, acidity, tannin, fruit intensity, oak, earthiness, spice. Each is scored 1 to 5 and starts at a neutral 3.0.
+2. **Scan the menu.** On-device OCR reads the wine list (Apple Vision on iOS, Google ML Kit on Android). The photo never leaves the device; only the extracted text is sent for parsing.
+3. **Parse the wines.** On iOS 26+ devices, Apple Intelligence parses the menu on-device. Older devices or complex menus fall back to a cloud model (OpenAI or Claude) with input sanitization.
+4. **Estimate wine profiles.** Each wine gets an 8-dimension profile from varietal data (170+ grapes), regional modifiers, description keywords, and vintage.
+5. **Rank.** A weighted, asymmetric distance between the user and each wine (overshooting on sweetness, tannin, or acidity is penalized harder than undershooting), converted to a 0-100% match with a sigmoid. Wines are sorted best match first, with a plain-English reason and optional "wildcard" picks.
+6. **Learn.** Ratings shift the taste profile toward wines the user liked and away from ones they didn't. Profiles become noticeably more accurate after 5-10 ratings.
+
+## Rating scale
+
+Wines are rated on a 1-5 barrel scale (The Bootlegger's Quality Scale): 1 The Swill, 2 The Hustle, 3 The Daily Grind, 4 The Heavy Hitter, 5 The Don.
+
+## Pages
+
+- [Home](https://unwyned.com/): app overview, taste profile, privacy stance, download links
+- [The Intel: How It Works](https://unwyned.com/algorithm): plain-language explanation of the quiz, matching algorithm, rating scale, learning, and data handling
+- [The Architecture of Taste](https://unwyned.com/architecture): full technical specification of the recommendation engine
+- [The Architecture of Taste (Markdown)](https://unwyned.com/The-Architecture-of-Taste.md): the same specification as a Markdown file
+- [Privacy Policy](https://unwyned.com/privacy)
+- [Terms & Conditions](https://unwyned.com/terms)
+- [Delete Your Account](https://unwyned.com/delete-account): how to delete an Unwyned account and its data
+
+## Contact
+
+- Support: support@unwyned.com
+- Publisher: Inceptyon Labs LLC, https://inceptyon.io
