@@ -31,6 +31,7 @@ Wines are rated on a 1-5 barrel scale (The Bootlegger's Quality Scale): 1 The Sw
 - [The Intel: How It Works](https://unwyned.com/algorithm): plain-language explanation of the quiz, matching algorithm, rating scale, learning, and data handling
 - [The Architecture of Taste](https://unwyned.com/architecture): full technical specification of the recommendation engine
 - [The Architecture of Taste (Markdown)](https://unwyned.com/The-Architecture-of-Taste.md): the same specification as a Markdown file
+- [Support](https://unwyned.com/support): help with scanning, accounts, and purchases
 - [Privacy Policy](https://unwyned.com/privacy)
 - [Terms & Conditions](https://unwyned.com/terms)
 - [Delete Your Account](https://unwyned.com/delete-account): how to delete an Unwyned account and its data
